@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Крымовы — поддержка</title>
+<meta name="description" content="Официальный сайт Крымовых. Напишите в поддержку.">
+
+<style>
+  /* ===== ЦВЕТА: жёлтая тема ===== */
+  :root{
+    --bg:#0f0d05;
+    --surface:#1a1608;
+    --text:#fff8e1;
+    --muted:#c9b97a;
+    --yellow:#ffd400;
+    --yellow-2:#ffb800;
+    --border:rgba(255,212,0,.18);
+    --radius:16px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .container{width:100%;max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* ===== ШАПКА ===== */
+  .header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(15,13,5,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{
+    font-weight:900;font-size:1.2rem;letter-spacing:-.03em;
+    color:var(--yellow);
+  }
+  .nav-link{
+    color:var(--muted);font-size:.92rem;text-decoration:none;
+    padding:9px 18px;border-radius:10px;border:1px solid var(--border);
+    transition:.2s;
+  }
+  .nav-link:hover{color:var(--yellow);border-color:var(--yellow)}
+
+  /* ===== ГЕРОЙ: ОГРОМНОЕ НАЗВАНИЕ ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;position:relative;
+    padding:80px 20px 60px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 40%,rgba(255,212,0,.18),transparent 60%),
+      radial-gradient(circle at 20% 80%,rgba(255,184,0,.10),transparent 55%);
+    pointer-events:none;
+  }
+  .hero > *{position:relative;z-index:1}
+
+  .hero h1{
+    font-size:clamp(4rem,18vw,13rem);
+    font-weight:900;
+    letter-spacing:-.05em;
+    line-height:.9;
+    background:linear-gradient(180deg,#fff8e1 0%,var(--yellow) 55%,var(--yellow-2) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    text-shadow:0 0 80px rgba(255,212,0,.35);
+    margin-bottom:24px;
+    animation:appear 1s ease both;
+  }
+  .hero p{
+    color:var(--muted);font-size:clamp(1rem,2.5vw,1.3rem);
+    max-width:520px;margin-bottom:40px;
+    animation:appear 1s ease .2s both;
+  }
+  .scroll-hint{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    color:var(--yellow);font-size:.85rem;letter-spacing:.15em;
+    text-transform:uppercase;display:flex;flex-direction:column;
+    align-items:center;gap:10px;animation:bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after{
+    content:"";width:1px;height:40px;
+    background:linear-gradient(180deg,var(--yellow),transparent);
+  }
+
+  @keyframes appear{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes bounce{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,8px)}
+  }
+
+  /* ===== СЕКЦИЯ ПОДДЕРЖКИ ===== */
+  .support{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:100px 0 80px;
+    border-top:1px solid var(--border);
+    background:linear-gradient(180deg,transparent,rgba(255,212,0,.03));
+  }
+  .support-inner{width:100%;max-width:620px;margin:0 auto}
+
+  .support h2{
+    font-size:clamp(1.8rem,5vw,2.8rem);
+    font-weight:800;letter-spacing:-.03em;
+    color:var(--yellow);text-align:center;
+    margin-bottom:12px;
+  }
+  .support .sub{
+    color:var(--muted);text-align:center;
+    margin-bottom:42px;font-size:1rem;
+  }
+
+  .form-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:36px;
+    box-shadow:0 20px 60px -20px rgba(255,212,0,.25);
+  }
+  .field{margin-bottom:18px}
+  .field label{
+    display:block;font-size:.88rem;color:var(--muted);
+    margin-bottom:8px;font-weight:500;
+  }
+  .field input,.field textarea{
+    width:100%;padding:14px 16px;border-radius:12px;
+    border:1px solid var(--border);background:var(--bg);color:var(--text);
+    font-family:inherit;font-size:.95rem;outline:none;transition:.2s;
+  }
+  .field input:focus,.field textarea:focus{
+    border-color:var(--yellow);
+    box-shadow:0 0 0 3px rgba(255,212,0,.12);
+  }
+  .field textarea{resize:vertical;min-height:130px}
+
+  .btn-send{
+    width:100%;padding:15px 26px;border-radius:12px;
+    border:none;cursor:pointer;font-weight:700;font-size:1rem;
+    background:linear-gradient(90deg,var(--yellow),var(--yellow-2));
+    color:#1a1608;transition:.2s;
+    font-family:inherit;
+  }
+  .btn-send:hover{transform:translateY(-2px);
+    box-shadow:0 12px 30px -8px var(--yellow)}
+  .btn-send:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+
+  .form-msg{
+    margin-top:18px;padding:13px 16px;border-radius:11px;
+    font-size:.92rem;text-align:center;display:none;
+  }
+  .form-msg.ok{
+    display:block;background:rgba(255,212,0,.12);
+    color:var(--yellow);border:1px solid var(--border);
+  }
+  .form-msg.err{
+    display:block;background:rgba(255,70,70,.12);
+    color:#ff8a8a;border:1px solid rgba(255,70,70,.3);
+  }
+
+  /* ===== ПОДВАЛ ===== */
+  .footer{
+    border-top:1px solid var(--border);
+    padding:28px 0;text-align:center;
+    color:var(--muted);font-size:.85rem;
+  }
+
+  /* ===== МОБИЛКА ===== */
+  @media (max-width:600px){
+    .form-card{padding:26px 20px}
+    .support{padding:80px 0 60px}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header class="header">
+  <div class="container nav">
+    <div class="logo">КРЫМОВЫ</div>
+    <a href="#support" class="nav-link">Поддержка</a>
+  </div>
+</header>
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="hero">
+  <h1>Крымовы</h1>
+  <p>Официальный сайт. Есть вопрос или проблема? Пролистайте вниз — мы на связи.</p>
+  <div class="scroll-hint">Листайте вниз</div>
+</section>
+
+<!-- ===== ПОДДЕРЖКА ===== -->
+<section class="support" id="support">
+  <div class="container support-inner">
+
+    <h2>Поддержка</h2>
+    <p class="sub">Опишите проблему — заявка мгновенно уйдёт в наш Discord.</p>
+
+    <form class="form-card" id="supportForm">
+      <div class="field">
+        <label for="name">Ваше имя</label>
+        <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required maxlength="60">
+      </div>
+
+      <div class="field">
+        <label for="contact">Контакт (Discord / email)</label>
+        <input type="text" id="contact" name="contact" placeholder="username#0000 или you@mail.com" required maxlength="100">
+      </div>
+
+      <div class="field">
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" placeholder="Опишите ваш вопрос..." required maxlength="1500"></textarea>
+      </div>
+
+      <button type="submit" class="btn-send" id="submitBtn">Отправить в поддержку</button>
+
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+
+  </div>
+</section>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer class="footer">
+  © 2025 Крымовы. Все права защищены.
+</footer>
+
+<script>
+  /* ===== ВАШ DISCORD ВЕБХУК ===== */
+  const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1587529077793882192/nT9-GBEOil2rMlMc53HsAVh3GoH-x5UKJPfXgLFJ92BLLdWy-gYoabvizR6WRIyUOIyw";
+
+  const form = document.getElementById('supportForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMsg = document.getElementById('formMsg');
+
+  function showMsg(text, type) {
+    formMsg.textContent = text;
+    formMsg.className = 'form-msg ' + type;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name    = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !contact || !message) {
+      showMsg("Пожалуйста, заполните все поля.", "err");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправляем...";
+    formMsg.className = "form-msg";
+
+    // Формируем красивое сообщение для Discord
+    const payload = {
+      username: "Крымовы · Поддержка",
+      embeds: [{
+        title: "📩 Новая заявка в поддержку",
+        color: 0xFFD400, // жёлтый
+        fields: [
+          { name: "👤 Имя",      value: name,    inline: true },
+          { name: "📞 Контакт",  value: contact, inline: true },
+          { name: "💬 Сообщение", value: message, inline: false }
+        ],
+        footer: { text: "Отправлено с сайта Крымовы" },
+        timestamp: new Date().toISOString()
+      }]
+    };
+
+    try {
+      const res = await fetch(DISCORD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok || res.status === 204) {
+        showMsg("✅ Заявка отправлена! Мы свяжемся с вами в Discord.", "ok");
+        form.reset();
+      } else {
+        showMsg("❌ Ошибка отправки. Попробуйте позже.", "err");
+      }
+    } catch (err) {
+      showMsg("❌ Не удалось связаться с сервером. Проверьте интернет.", "err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Отправить в поддержку";
+    }
+  });
+</script>
+
+</body>
+</html>
